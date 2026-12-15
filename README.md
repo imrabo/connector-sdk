@@ -1,15 +1,23 @@
 # ImRabo Connector SDK
 
-Public TypeScript SDK for developing ImRabo desktop extensions.
+Public TypeScript SDK for defining and validating ImRabo service connectors.
 
 ## Package
 
-- npm: `@imrabo/connector-sdk`
+- npm: [`@imrabo/connector-sdk`](https://www.npmjs.com/package/@imrabo/connector-sdk)
+- Current release: `0.0.2`
 - License: MIT
-- Runtime contract: Node.js companion process, JSON-serializable host messages
-- Manifest schema: `packages/sdk/schemas/connector.schema.json`
+- Connector manifest schema: [`packages/sdk/schemas/connector.schema.json`](packages/sdk/schemas/connector.schema.json)
 
-## Quick start
+## Install
+
+```bash
+npm install @imrabo/connector-sdk
+# or
+pnpm add @imrabo/connector-sdk
+```
+
+## Development
 
 ```bash
 corepack enable
@@ -29,6 +37,14 @@ pnpm check
 
 ## Architecture boundary
 
-The SDK defines types, manifests, validation and developer-facing contracts. It does not grant OS access, store secrets, enforce permissions, install extensions or sandbox code. Those responsibilities remain in the private ImRabo desktop host.
+The SDK defines connector manifests, authentication contracts, account references, capabilities, operations and result/error models. It does not store credentials, grant network access or execute external requests. The ImRabo host owns credentials, OAuth callbacks, account isolation, HTTP policy and execution.
 
-See [documentation](docs/README.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md) and [publishing](docs/publishing.md).
+## Documentation
+
+See [documentation](docs/README.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md) and [npm publishing](docs/publishing.md).
+
+## Releases
+
+Releases are published to npm through GitHub Actions Trusted Publishing. See [the release procedure](docs/publishing.md).
+
+[View on npm](https://www.npmjs.com/package/@imrabo/connector-sdk) · [GitHub repository](https://github.com/imrabo/connector-sdk)
