@@ -1,0 +1,45 @@
+{
+  "name": "imrabo-connector-sdk-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "build": "corepack pnpm@10.34.10 --filter @imrabo/connector-sdk build",
+    "lint": "corepack pnpm@10.34.10 --filter @imrabo/connector-sdk lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "corepack pnpm@10.34.10 --filter @imrabo/connector-sdk typecheck",
+    "test": "corepack pnpm@10.34.10 --filter @imrabo/connector-sdk test",
+    "test:coverage": "corepack pnpm@10.34.10 --filter @imrabo/connector-sdk test:coverage",
+    "validate:schemas": "node scripts/validate-schemas.mjs",
+    "check": "corepack pnpm@10.34.10 format:check && corepack pnpm@10.34.10 lint && corepack pnpm@10.34.10 typecheck && corepack pnpm@10.34.10 test:coverage && corepack pnpm@10.34.10 validate:schemas && corepack pnpm@10.34.10 build && corepack pnpm@10.34.10 build:examples",
+    "prepare": "husky",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "build:examples": "corepack pnpm@10.34.10 build && corepack pnpm@10.34.10 --filter imrabo-basic-connector-example build",
+    "workspace:info": "corepack pnpm@10.34.10 -r list --depth -1",
+    "package:inspect": "corepack pnpm@10.34.10 --filter @imrabo/connector-sdk run pack"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^20.0.0",
+    "@commitlint/config-conventional": "^20.0.0",
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^24.0.0",
+    "@vitest/coverage-v8": "^4.0.0",
+    "ajv": "^8.17.1",
+    "eslint": "^9.39.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.0",
+    "prettier": "^3.7.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.50.0",
+    "vitest": "^4.0.0",
+    "@changesets/cli": "^2.29.0",
+    "ajv-formats": "^3.0.1"
+  },
+  "type": "module"
+}

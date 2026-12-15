@@ -1,0 +1,25 @@
+import { describe, expect, it } from 'vitest';
+import { validateConnectorManifest } from '../src/index.js';
+const valid = {
+  manifestVersion: 1,
+  id: 'com.example.github',
+  name: 'GitHub',
+  version: '1.0.0',
+  description: 'GitHub connector',
+  provider: { id: 'github', name: 'GitHub', website: 'https://github.com' },
+  authentication: { methods: ['oauth2-pkce', 'personal-access-token'] },
+  capabilities: ['repositories.read'],
+  operations: ['repositories.list'],
+  permissions: ['network:https://api.github.com'],
+};
+describe('validateConnectorManifest', () => {
+  it('accepts a valid manifest', () => expect(validateConnectorManifest(valid).valid).toBe(true));
+  it('rejects missing provider', () =>
+    expect(validateConnectorManifest({ ...valid, provider: undefined }).valid).toBe(false));
+  it('rejects unsupported authentication', () =>
+    expect(
+      validateConnectorManifest({ ...valid, authentication: { methods: ['password'] } }).valid,
+    ).toBe(false));
+  it('rejects duplicate operation IDs', () =>
+    expect(validateConnectorManifest({ ...valid, operations: ['x', 'x'] }).valid).toBe(false));
+});
