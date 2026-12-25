@@ -14,6 +14,21 @@ export interface ConnectorAccount {
   status: ConnectorStatus;
   scopes: string[];
 }
+export interface ConnectorPublisher {
+  name: string;
+  url?: string;
+  email?: string;
+}
+export interface ConnectorRepository {
+  type: 'git';
+  url: string;
+  defaultRef?: string;
+}
+export interface IntegrationPublishing {
+  /** ImRabo listing visibility; this does not change Git repository access. */
+  visibility?: 'public' | 'private';
+  showPublisher?: boolean;
+}
 export interface ConnectorManifest {
   manifestVersion: 1;
   id: string;
@@ -21,6 +36,9 @@ export interface ConnectorManifest {
   version: string;
   description: string;
   provider: ConnectorProvider;
+  publisher?: ConnectorPublisher;
+  repository?: ConnectorRepository;
+  publishing?: IntegrationPublishing;
   authentication: { methods: AuthenticationMethod[] };
   capabilities: string[];
   operations: string[];

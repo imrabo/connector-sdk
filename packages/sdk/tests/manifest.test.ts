@@ -14,6 +14,30 @@ const valid = {
 };
 describe('validateConnectorManifest', () => {
   it('accepts a valid manifest', () => expect(validateConnectorManifest(valid).valid).toBe(true));
+  it('accepts Git source and publication settings', () =>
+    expect(
+      validateConnectorManifest({
+        ...valid,
+        repository: {
+          type: 'git',
+          url: 'https://github.com/example/connector',
+          defaultRef: 'v1.0.0',
+        },
+        publishing: { visibility: 'public', showPublisher: false },
+        publisher: { name: 'Example' },
+      }).valid,
+    ).toBe(true));
+  it('rejects unsupported publication visibility', () =>
+    expect(
+      validateConnectorManifest({ ...valid, publishing: { visibility: 'unlisted' } }).valid,
+    ).toBe(false));
+  it('rejects non-HTTPS repository URLs', () =>
+    expect(
+      validateConnectorManifest({
+        ...valid,
+        repository: { type: 'git', url: 'http://github.com/example/connector' },
+      }).valid,
+    ).toBe(false));
   it('rejects missing provider', () =>
     expect(validateConnectorManifest({ ...valid, provider: undefined }).valid).toBe(false));
   it('rejects unsupported authentication', () =>
