@@ -45,7 +45,6 @@ The current desktop host supports PAT and API-key credentials and one active acc
 
 These are host limitations, not limitations of the TypeScript contract. Always check the target host's compatibility before publishing a connector.
 
-
 ## Documentation
 
 See [documentation](docs/README.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md) and [npm publishing](docs/publishing.md).

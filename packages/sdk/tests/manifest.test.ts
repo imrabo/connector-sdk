@@ -47,7 +47,9 @@ describe('validateConnectorManifest', () => {
   it('rejects duplicate operation IDs', () =>
     expect(validateConnectorManifest({ ...valid, operations: ['x', 'x'] }).valid).toBe(false));
   it('accepts valid prerelease and build metadata', () =>
-    expect(validateConnectorManifest({ ...valid, version: '1.0.0-alpha.1+build.5' }).valid).toBe(true));
+    expect(validateConnectorManifest({ ...valid, version: '1.0.0-alpha.1+build.5' }).valid).toBe(
+      true,
+    ));
   it.each(['1.0.0garbage', '1.0.0.1', '01.0.0', '1.0', '1.0.0-01'])(
     'rejects malformed connector semantic version %s',
     (version) => {
