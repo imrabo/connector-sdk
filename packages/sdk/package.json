@@ -1,6 +1,6 @@
 {
   "name": "@imrabo/connector-sdk",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Public TypeScript contracts and utilities for ImRabo service connectors",
   "license": "MIT",
   "type": "module",
